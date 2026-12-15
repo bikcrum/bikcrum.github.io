@@ -1,4 +1,4 @@
-<div class="yt-facade {{ include.class }}" data-yt-id="{{ include.id }}">
+<div class="yt-facade {{ include.class }}" data-yt-id="{{ include.id }}"{% if include.start %} data-yt-start="{{ include.start }}"{% endif %}>
   <img
     src="https://img.youtube.com/vi/{{ include.id }}/hqdefault.jpg"
     loading="lazy"

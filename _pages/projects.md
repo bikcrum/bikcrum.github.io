@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Competition wins, ongoing explorations, coursework, a capstone, and open-source contributions.
+description: Research papers, competition wins, explorations, coursework, a capstone, and open-source contributions.
 nav: true
 nav_order: 3
-display_categories: [competition, explorations, class-project, capstone, opensource]
+display_categories: [research, competition, explorations, class-project, capstone, opensource]
 horizontal: true
 ---
 

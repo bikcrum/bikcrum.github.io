@@ -5,7 +5,7 @@
         {% assign yt_id = project.video | split: '/' | last %}
         <div class="col-md-4">
           <div class="video-embed-16x9">
-            {% include youtube_facade.liquid id=yt_id %}
+            {% include youtube_facade.liquid id=yt_id start=project.video_start %}
           </div>
         </div>
       {% elsif project.img %}
@@ -20,7 +20,10 @@
         class="{% if project.video or project.img %}col-md-8{% else %}col-md-12{% endif %}"
       >
         <div class="card-body">
-          <h3 class="card-title">{{ project.title }}</h3>
+          <h3 class="card-title">
+            {{- project.title -}}
+            {%- if project.venue %} <strong>({{ project.venue }}{% if project.award %}, <span style="color: #c83232">{{ project.award }}</span>{% endif %})</strong>{% endif -%}
+          </h3>
           <p class="card-text">{{ project.description }}</p>
           <div class="row ml-1 mr-1 p-0">
             {% if project.github %}

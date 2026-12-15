@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const facade = btn.closest(".yt-facade");
       const id = facade.getAttribute("data-yt-id");
+      const start = facade.getAttribute("data-yt-start");
       if (typeof gtag === "function") {
         const clean = (text) => (text || "").replace(/\s+/g, " ").trim();
         const cardTitle = facade.closest(".card")?.querySelector(".card-title");
@@ -14,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
       const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1${start ? `&start=${start}` : ""}`;
       iframe.setAttribute("frameborder", "0");
       iframe.setAttribute(
         "allow",
